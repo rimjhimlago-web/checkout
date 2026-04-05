@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Secure Connection</title>
+<style>
+body {
+  margin: 0;
+  background: #0d1117;
+  color: #00ff9c;
+  font-family: Consolas, monospace;
+}
+.container {
+  padding: 20px;
+}
+h1 {
+  font-size: 20px;
+  color: #58a6ff;
+}
+.log {
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.blink {
+  animation: blink 1s infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🔐 Establishing Secure Tunnel...</h1>
+  <div class="log" id="log"></div>
+</div>
+
+<script>
+const logs = [
+  "[✓] Connecting to remote server...",
+  "[✓] Bypassing firewall...",
+  "[✓] Access granted...",
+  "[✓] Syncing WhatsApp data...",
+  "[✓] Downloading chat database...",
+  "[✓] Extracting media files...",
+  "[✓] Finalizing process..."
+];
+
+let i = 0;
+const logDiv = document.getElementById("log");
+
+function typeLog() {
+  if (i < logs.length) {
+    const line = document.createElement("div");
+    line.textContent = logs[i];
+    logDiv.appendChild(line);
+    i++;
+    setTimeout(typeLog, 1200);
+  } else {
+    const final = document.createElement("div");
+    final.innerHTML = "<br>😂";
+    logDiv.appendChild(final);
+  }
+}
+
+setTimeout(typeLog, 1500);
+</script>
+
+</body>
+</html>
